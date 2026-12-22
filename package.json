@@ -1,0 +1,39 @@
+{
+  "name": "engineering-restraint",
+  "version": "1.0.0",
+  "description": "A skill that constrains AI coding assistants from over-engineering: the smallest reasonable implementation for the real requirement.",
+  "keywords": [
+    "ai",
+    "agent",
+    "skill",
+    "claude-code",
+    "codex",
+    "workbuddy",
+    "yagni",
+    "kiss",
+    "engineering"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "engineering-restraint": "bin/engineering-restraint.js"
+  },
+  "files": [
+    "SKILL.md",
+    "references",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wangshouz/engineering-restraint.git"
+  },
+  "homepage": "https://github.com/wangshouz/engineering-restraint#readme",
+  "bugs": {
+    "url": "https://github.com/wangshouz/engineering-restraint/issues"
+  }
+}

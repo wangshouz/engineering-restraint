@@ -83,16 +83,48 @@
 ```
 engineering-restraint/
 ├── SKILL.md                                  # 主技能文件（含元数据与四种模式）
-└── references/
-    ├── abstraction-guidelines.md             # 封装与抽象的判断
-    ├── defensive-coding-guidelines.md        # 精准防御
-    ├── refactoring-guidelines.md             # 局部变更与项目适配
-    └── review-checklist.md                   # 反过度设计审查与验证
+├── references/
+│   ├── abstraction-guidelines.md             # 封装与抽象的判断
+│   ├── defensive-coding-guidelines.md        # 精准防御
+│   ├── refactoring-guidelines.md             # 局部变更与项目适配
+│   └── review-checklist.md                   # 反过度设计审查与验证
+├── bin/
+│   └── engineering-restraint.js              # npm 安装 CLI
+├── package.json                              # npm 包定义
+├── README.md
+└── LICENSE
 ```
 
 ### 安装与使用
 
-本仓库采用标准的 Agent Skill 目录结构（`SKILL.md` + `references/`），可直接放到所用工具的技能目录中：
+#### 通过 npm 安装（推荐）
+
+```bash
+# 安装到 Claude Code 默认技能目录（~/.claude/skills/engineering-restraint）
+npx engineering-restraint install
+
+# 安装到其他工具：claude / codex / workbuddy
+npx engineering-restraint install --tool codex
+
+# 安装到自定义技能根目录（会在其下创建 engineering-restraint/）
+npx engineering-restraint install --dir ./skills
+
+# 覆盖已有安装
+npx engineering-restraint install --force
+```
+
+也可以先全局安装再执行：
+
+```bash
+npm install -g engineering-restraint
+engineering-restraint install --tool workbuddy
+```
+
+`npx engineering-restraint --help` 可查看全部参数。
+
+#### 直接复制或克隆
+
+本仓库同时保留标准的 Agent Skill 目录结构（`SKILL.md` + `references/`），可直接放到所用工具的技能目录中：
 
 ```bash
 # 方式一：克隆到项目技能目录
@@ -192,16 +224,48 @@ These protections are determined by threat boundaries and business invariants, n
 ```
 engineering-restraint/
 ├── SKILL.md                                  # Main skill file (metadata and four modes)
-└── references/
-    ├── abstraction-guidelines.md             # Judging abstractions
-    ├── defensive-coding-guidelines.md        # Precise defense
-    ├── refactoring-guidelines.md             # Local changes and stack adaptation
-    └── review-checklist.md                   # Anti-over-engineering review
+├── references/
+│   ├── abstraction-guidelines.md             # Judging abstractions
+│   ├── defensive-coding-guidelines.md        # Precise defense
+│   ├── refactoring-guidelines.md             # Local changes and stack adaptation
+│   └── review-checklist.md                   # Anti-over-engineering review
+├── bin/
+│   └── engineering-restraint.js              # npm installer CLI
+├── package.json                              # npm package definition
+├── README.md
+└── LICENSE
 ```
 
 ### Installation and usage
 
-This repository uses the standard Agent Skill layout (`SKILL.md` + `references/`) and can be placed directly into your tool's skills directory:
+#### Install via npm (recommended)
+
+```bash
+# Install into the default Claude Code skills directory (~/.claude/skills/engineering-restraint)
+npx engineering-restraint install
+
+# Target another tool: claude / codex / workbuddy
+npx engineering-restraint install --tool codex
+
+# Install into a custom skills root (creates engineering-restraint/ inside it)
+npx engineering-restraint install --dir ./skills
+
+# Overwrite an existing installation
+npx engineering-restraint install --force
+```
+
+Or install the CLI globally first:
+
+```bash
+npm install -g engineering-restraint
+engineering-restraint install --tool workbuddy
+```
+
+Run `npx engineering-restraint --help` for all options.
+
+#### Clone or copy manually
+
+This repository also keeps the standard Agent Skill layout (`SKILL.md` + `references/`), so you can place it directly into your tool's skills directory:
 
 ```bash
 # Option 1: clone into a project skills directory
