@@ -58,6 +58,27 @@
 | **C · 反过度设计审查** | 收尾审查 | 审查本次差异和受影响调用方，检查新增文件/类/接口/组件、转发链、重复校验、捕获、默认值、兼容和状态是否通过三问；在授权范围内直接简化；不影响无关旧代码 |
 | **D · 质量验证与交付** | 验证交付 | 按实际风险选择最小充分验证；简单改动优先审查，普通逻辑改动运行相关测试与局部类型检查；高风险改动按影响扩大验证；不默认执行全量测试、全量构建或重复验收 |
 
+### 实测效果（WorkBuddy 对照实验）
+
+在同一个 Vue 3 + Vite + TypeScript「订单看板」小任务上，用两个独立的 WorkBuddy 子任务做对照：A 组不加载技能，B 组加载 `engineering-restraint`。两组使用相同模板、相同任务说明和相同的 20 条订单数据，均未新增依赖，且 14 项功能冒烟测试全部通过（各 14/14）。
+
+![engineering-restraint 效果对比图](https://raw.githubusercontent.com/wangshouz/engineering-restraint/main/docs/benchmark-zh.svg)
+
+| 指标 | A · 无技能 | B · 用技能 | 变化 |
+| --- | ---: | ---: | ---: |
+| 改动/新增源码文件 | 6 | 2 | -66.7% |
+| 新增源码目录 | 3 | 0 | -100% |
+| 源码行数 | 1,484 | 871 | -41.3% |
+| 源码 token 估算 | 9,581 | 5,588 | -41.7% |
+| 函数 + 箭头函数 | 30 | 9 | -70.0% |
+| import 语句 | 11 | 2 | -81.8% |
+| 构建产物 gzip | 33.8 KB | 31.5 KB | -6.9% |
+| 功能冒烟测试 | 14/14 | 14/14 | 持平 |
+
+- **结构差异**：A 组对构建期静态 JSON 做了 7 个运行时校验/归一化函数，并拆出 `types.ts`、`utils/format.ts`、`api/orders.ts`、`components/OrderTable.vue`；B 组直接用 `typeof orderData[number]` 推导类型，只改 `App.vue` 与 `style.css`，同时保留加载态、空状态、可访问性与窄屏适配。
+- **Token 口径**：用 `gpt-tokenizer`（`o200k_base`）估算文本，不是整轮 API 计费。技能输入 `SKILL.md` 约 1,605 tokens，加提示包装共约 1,687；只加载 `SKILL.md` 时，产出源码少约 3,993 tokens，净省约 2,306 tokens（-24.1%），每 1 个技能 token 对应少产出约 2.37 个源码 token。若把 4 份 `references` 全部加载（3,759 tokens），单看源码 token 会净增 1,453；按需加载 1~2 份仍有净收益。
+- **局限**：单次对照（每组 1 次），模型输出有随机性，结论应理解为该任务与配置下的可复现实测，而非统计显著的普适结论。
+
 ### 参考文档
 
 出现具体取舍时按需加载，不必每次读取全部：
@@ -90,6 +111,9 @@ engineering-restraint/
 │   └── review-checklist.md                   # 反过度设计审查与验证
 ├── bin/
 │   └── engineering-restraint.js              # npm 安装 CLI
+├── docs/
+│   ├── benchmark-zh.svg                      # 中文实测对比图
+│   └── benchmark-en.svg                      # 英文实测对比图
 ├── package.json                              # npm 包定义
 ├── README.md
 └── LICENSE
@@ -199,6 +223,27 @@ The reverse constraint matters too: this rule only **limits newly added complexi
 | **C · Anti-over-engineering review** | Before hand-off | Review the diff and affected callers; check new files/classes/interfaces/components, forwarding chains, repeated validation, catches, defaults, compatibility, and state against the three questions; simplify within authorized scope; leave unrelated legacy code untouched |
 | **D · Quality verification & delivery** | Verification | Choose minimal sufficient verification by real risk: review for trivial changes, local tests and applicable type checks for ordinary logic, wider verification for high-risk changes; do not run full test suites, full builds, or repeated checks by default |
 
+### Benchmark
+
+On the same small Vue 3 + Vite + TypeScript order-board task, two isolated WorkBuddy sub-agent runs were compared: group A without the skill, group B with `engineering-restraint`. Both used the same template, task brief, and 20-order dataset, added no dependencies, and passed all 14 functional smoke checks (14/14 each).
+
+![engineering-restraint benchmark chart](https://raw.githubusercontent.com/wangshouz/engineering-restraint/main/docs/benchmark-en.svg)
+
+| Metric | A · without skill | B · with skill | Change |
+| --- | ---: | ---: | ---: |
+| Changed/added source files | 6 | 2 | -66.7% |
+| New source directories | 3 | 0 | -100% |
+| Source lines | 1,484 | 871 | -41.3% |
+| Source token estimate | 9,581 | 5,588 | -41.7% |
+| Functions + arrow functions | 30 | 9 | -70.0% |
+| Import statements | 11 | 2 | -81.8% |
+| Build output gzip | 33.8 KB | 31.5 KB | -6.9% |
+| Functional smoke checks | 14/14 | 14/14 | equal |
+
+- **Structure**: group A added 7 runtime validation/normalization functions for the build-time static JSON and split out `types.ts`, `utils/format.ts`, `api/orders.ts`, and `components/OrderTable.vue`; group B inferred types via `typeof orderData[number]` and only changed `App.vue` and `style.css`, while keeping loading/empty states, accessibility, and narrow-screen layout.
+- **Token basis**: `gpt-tokenizer` (`o200k_base`) text estimates, not full API billing. Skill input is ~1,605 tokens for `SKILL.md` (plus an 82-token wrapper, ~1,687 total). With only `SKILL.md` loaded, output source drops by ~3,993 tokens — a net saving of ~2,306 tokens (-24.1%), or ~2.37 source tokens saved per skill token. Loading all four `references` (3,759 tokens) would flip the source-only account to a net increase of 1,453; loading 1–2 references on demand still nets a saving.
+- **Limitations**: a single paired run (n=1 per group). Model output is stochastic, so treat this as a reproducible measurement for this task and setup, not a statistically general conclusion.
+
 ### Reference documents
 
 Load only what the specific trade-off requires:
@@ -231,6 +276,9 @@ engineering-restraint/
 │   └── review-checklist.md                   # Anti-over-engineering review
 ├── bin/
 │   └── engineering-restraint.js              # npm installer CLI
+├── docs/
+│   ├── benchmark-zh.svg                      # Chinese benchmark chart
+│   └── benchmark-en.svg                      # English benchmark chart
 ├── package.json                              # npm package definition
 ├── README.md
 └── LICENSE

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="580" viewBox="0 0 880 580" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+<title id="title">同一「订单看板」任务：源码结构与体积对比</title>
+<desc id="desc">engineering-restraint 效果对比图：源码行数 1484 降至 871，源码 token 估算 9581 降至 5588，函数 30 降至 9，import 11 降至 2，新增源码目录 3 降至 0，构建产物 gzip 33.8KB 降至 31.5KB</desc>
+<rect x="0.5" y="0.5" width="879" height="579" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="36" y="42" font-size="21" font-weight="700" fill="#111827">同一「订单看板」任务：源码结构与体积对比</text>
+<text x="36" y="68" font-size="13" fill="#6b7280">Vue 3 + Vite + TypeScript · 两个独立 WorkBuddy 子任务 · 功能冒烟测试均为 14/14</text>
+<rect x="36" y="88" width="12" height="12" rx="3" fill="#94a3b8"/>
+<text x="54" y="99" font-size="13" fill="#374151">A · 无技能</text>
+<rect x="196" y="88" width="12" height="12" rx="3" fill="#0f766e"/>
+<text x="214" y="99" font-size="13" fill="#374151">B · 用技能</text>
+<line x1="36" y1="114" x2="844" y2="114" stroke="#e5e7eb" stroke-width="1"/>
+<text x="36" y="166" font-size="15" font-weight="600" fill="#111827">源码行数</text>
+<rect x="224" y="142" width="448.0" height="16" rx="4" fill="#94a3b8"/>
+<text x="681.0" y="155" font-size="13" font-weight="600" fill="#374151">1,484</text>
+<rect x="224" y="164" width="262.9" height="16" rx="4" fill="#0f766e"/>
+<text x="495.9" y="177" font-size="13" font-weight="600" fill="#374151">871</text>
+<text x="844" y="166" text-anchor="end" font-size="17" font-weight="700" fill="#047857">-41.3%</text>
+<line x1="36" y1="194" x2="844" y2="194" stroke="#eef2f6" stroke-width="1"/>
+<text x="36" y="232" font-size="15" font-weight="600" fill="#111827">源码 token 估算</text>
+<rect x="224" y="208" width="448.0" height="16" rx="4" fill="#94a3b8"/>
+<text x="681.0" y="221" font-size="13" font-weight="600" fill="#374151">9,581</text>
+<rect x="224" y="230" width="261.3" height="16" rx="4" fill="#0f766e"/>
+<text x="494.3" y="243" font-size="13" font-weight="600" fill="#374151">5,588</text>
+<text x="844" y="232" text-anchor="end" font-size="17" font-weight="700" fill="#047857">-41.7%</text>
+<line x1="36" y1="260" x2="844" y2="260" stroke="#eef2f6" stroke-width="1"/>
+<text x="36" y="298" font-size="15" font-weight="600" fill="#111827">函数数量</text>
+<rect x="224" y="274" width="448.0" height="16" rx="4" fill="#94a3b8"/>
+<text x="681.0" y="287" font-size="13" font-weight="600" fill="#374151">30</text>
+<rect x="224" y="296" width="134.4" height="16" rx="4" fill="#0f766e"/>
+<text x="367.4" y="309" font-size="13" font-weight="600" fill="#374151">9</text>
+<text x="844" y="298" text-anchor="end" font-size="17" font-weight="700" fill="#047857">-70.0%</text>
+<line x1="36" y1="326" x2="844" y2="326" stroke="#eef2f6" stroke-width="1"/>
+<text x="36" y="364" font-size="15" font-weight="600" fill="#111827">import 语句</text>
+<rect x="224" y="340" width="448.0" height="16" rx="4" fill="#94a3b8"/>
+<text x="681.0" y="353" font-size="13" font-weight="600" fill="#374151">11</text>
+<rect x="224" y="362" width="81.5" height="16" rx="4" fill="#0f766e"/>
+<text x="314.5" y="375" font-size="13" font-weight="600" fill="#374151">2</text>
+<text x="844" y="364" text-anchor="end" font-size="17" font-weight="700" fill="#047857">-81.8%</text>
+<line x1="36" y1="392" x2="844" y2="392" stroke="#eef2f6" stroke-width="1"/>
+<text x="36" y="430" font-size="15" font-weight="600" fill="#111827">新增源码目录</text>
+<rect x="224" y="406" width="448.0" height="16" rx="4" fill="#94a3b8"/>
+<text x="681.0" y="419" font-size="13" font-weight="600" fill="#374151">3</text>
+<text x="233.0" y="441" font-size="13" font-weight="600" fill="#374151">0</text>
+<text x="844" y="430" text-anchor="end" font-size="17" font-weight="700" fill="#047857">-100.0%</text>
+<line x1="36" y1="458" x2="844" y2="458" stroke="#eef2f6" stroke-width="1"/>
+<text x="36" y="496" font-size="15" font-weight="600" fill="#111827">构建产物 gzip</text>
+<rect x="224" y="472" width="448.0" height="16" rx="4" fill="#94a3b8"/>
+<text x="681.0" y="485" font-size="13" font-weight="600" fill="#374151">33.8 KB</text>
+<rect x="224" y="494" width="417.1" height="16" rx="4" fill="#0f766e"/>
+<text x="650.1" y="507" font-size="13" font-weight="600" fill="#374151">31.5 KB</text>
+<text x="844" y="496" text-anchor="end" font-size="17" font-weight="700" fill="#047857">-6.9%</text>
+<line x1="36" y1="534" x2="844" y2="534" stroke="#e5e7eb" stroke-width="1"/>
+<text x="36" y="558" font-size="11.5" fill="#6b7280">数据来源：WorkBuddy 独立对照实验（各 1 次）。Token 为 o200k_base 文本估算，非整轮 API 计费。</text>
+</svg>
