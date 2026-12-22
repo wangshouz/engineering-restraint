@@ -156,6 +156,9 @@ git clone https://github.com/wangshouz/engineering-restraint.git
 
 # 方式二：复制技能目录到已有技能根目录
 cp -R engineering-restraint /path/to/your/skills/
+
+# 方式三：暂未发布到 npm 时，直接从 GitHub 运行安装器（需本机有 git）
+npx github:wangshouz/engineering-restraint install --tool workbuddy
 ```
 
 不同工具存放位置不同，例如 Claude Code 常用 `.claude/skills/`、Codex 常用 `~/.codex/skills/`、WorkBuddy 常用 `~/.workbuddy/skills/`。具体路径以所用工具约定为准。
@@ -321,6 +324,9 @@ git clone https://github.com/wangshouz/engineering-restraint.git
 
 # Option 2: copy the skill directory into an existing skills root
 cp -R engineering-restraint /path/to/your/skills/
+
+# Option 3: before npm publishing is available, run the installer straight from GitHub (requires git)
+npx github:wangshouz/engineering-restraint install --tool workbuddy
 ```
 
 Locations differ by tool: Claude Code commonly uses `.claude/skills/`, Codex `~/.codex/skills/`, and WorkBuddy `~/.workbuddy/skills/`. Follow your tool's own convention.
