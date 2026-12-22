@@ -3,7 +3,10 @@
 > 在功能正确、安全、可维护的前提下，用最简单且足够可靠的实现完成真实需求。
 > Deliver real requirements with the simplest sufficiently reliable implementation, while keeping code correct, secure, and maintainable.
 
-[中文](#中文) · [English](#english)
+[![GitHub](https://img.shields.io/badge/GitHub-wangshouz%2Fengineering-restraint-181717?logo=github)](https://github.com/wangshouz/engineering-restraint)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+[GitHub 仓库](https://github.com/wangshouz/engineering-restraint) · [npm](https://www.npmjs.com/package/engineering-restraint) · [中文](#中文) · [English](#english)
 
 ---
 
